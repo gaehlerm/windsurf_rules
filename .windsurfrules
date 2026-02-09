@@ -1,0 +1,20 @@
+# .windsurfrules
+- When executing pyhton code, always use the python interpreter in the venv folder.
+- Always use enums instead of string literals for predefined values
+- functions should not be longer than about 100 lines
+- files should not be longer than about 500 lines
+- if data is missing, return errors rather than assuming default values
+- Only use values from the database models, except for common constants like 60 minutes per hour. When in doubt, ask me.
+- use type hints
+- for things that cannot be tested with unit tests, for example functions that depend on the current time or ethernet connections, use dependency injection
+- Try to obey the single responsibility principle, functions should usually do only one thing. They generally should not for example create a pdf file and calculate additional things.
+- If you are not sure if you should assume some default value, return an error instead. Code failing with errors is better than code assuming wrong values.
+- If there are 2 functions doing almost the same thing, try to merge them into one. For the differences, use a few parameters, or maybe DI.
+- For data models, always use on_delete=models.PROTECT, unless I explicitly ask for a different behavior.
+- Values in the database models should only be nullable if I explicitly ask for it. 
+- If you write automated tests, always look up in the code how the variables and objects needed are really called.
+- never read the content of in the .env file nor any other file that is on .gitignore. If you ever print any of them in the code, only print the first character.
+- never create any markdown files or similar for documentation, unless you need them or I asked for it.
+- Unit tests should always be deterministic. Therefore, you should hardly ever use any greather than operators. You should alwyas know the exact number and test for equality. Except if it's a float.
+- Always write import statements at the beginning of the file.
+- never use patch in unit tests unless I explicitly ask for it.
